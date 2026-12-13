@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taschengeld</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+<header><div class="wrap row">
+<strong><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="1.8"><rect width="32" height="32" rx="10" stroke="none" fill="#087768"/><path d="M7 12V10L21 7V11M24 15V11H7V24H24V20M25 15H20a2.5 2.5 0 0 0 0 5H25Z" stroke-linejoin="round"/></svg>Taschengeld</strong>
+<nav><button id="home" aria-pressed="true">Übersicht</button><button id="history" aria-pressed="false">Verlauf</button></nav>
+</div></header>
+<main class="wrap">
+<p id="error" role="alert"></p>
+<section id="overview">
+<div class="hero">
+<svg viewBox="0 0 270 200" aria-hidden="true">
+<defs>
+<g id="coin" stroke="#67491e" stroke-width="1.4">
+<path fill="#edab40" d="M-43 0v12a43 15 0 0 0 86 0V0"/>
+<path stroke="#b87722" d="M-30 12v10m9-7v10m10-9v10m11-10v10m11-10v10m10-11v10m9-13v10"/>
+<ellipse rx="43" ry="15" fill="#ffdb83"/>
+<ellipse rx="34" ry="11" fill="none" stroke="#d69434"/>
+</g></defs>
+<circle cx="142" cy="106" r="95" fill="#ffffff" opacity=".055"/>
+<ellipse cx="145" cy="167" rx="104" ry="17" opacity=".18"/>
+<g transform="translate(165 132)"><use href="#coin"/><use href="#coin" y="-13"/><use href="#coin" y="-26"/><use href="#coin" y="-39"/><use href="#coin" y="-52"/><use href="#coin" y="-65"/></g>
+<g transform="translate(95 145)"><use href="#coin"/><use href="#coin" y="-13"/><use href="#coin" y="-26"/></g>
+<g transform="translate(204 131) rotate(17)"><circle r="41" fill="#e69f36" stroke="#67491e"/><circle cx="-4" r="41" fill="#ffda80" stroke="#67491e"/><circle cx="-4" r="33" fill="none" stroke="#d69434" stroke-width="2"/><text x="-5" y="16" text-anchor="middle" fill="#976019" font-family="sans-serif" font-weight="bold" font-size="46">€</text></g>
+<path fill="#aaf2d6" d="M73 40q1 14 13 15-12 1-13 15-1-14-13-15 12-1 13-15M230 26q1 10 10 11-9 1-10 11-1-10-10-11 9-1 10-11M36 110l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>
+</svg>
+Heute auszuzahlen
+<h1 id="total">–</h1>
+<button id="all" disabled>Alle auszahlen</button>
+</div>
+<div class="row heading"><h2>Kinder</h2><button id="add">＋ Kind hinzufügen</button></div>
+<div id="list"></div>
+<p id="next"></p>
+</section>
+<section id="journal" hidden><div class="row heading"><h2>Verlauf</h2><select aria-label="Kind filtern" id="filter"></select></div><div id="entries"></div></section>
+</main>
+<dialog><form>
+<div class="row"><h2 id="title"></h2><button type="button" aria-label="Schließen" id="close">×</button></div>
+<div id="fields"></div>
+<p id="preview"></p><p id="warning" role="alert"></p>
+<button id="submit"></button>
+</form></dialog>
+</html>
